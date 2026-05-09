@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytical Chemistry Module 8 Reviewer</title>
+    
+    <!-- MathJax for LaTeX Rendering -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            /* Theme: Clean White and Vibrant Green (Strictly NO BLACK) */
+            --primary: #16a34a; /* Green 600 */
+            --dark-primary: #15803d; /* Green 700 */
+            --accent: #22c55e; /* Green 500 */
+            
+            --bg-gradient-1: #ffffff; /* Pure White */
+            --bg-gradient-2: #f0fdf4; /* Lightest Green / White tint */
+            
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(22, 163, 74, 0.2);
+            
+            /* Text colors use very dark green instead of black */
+            --text-main: #064e3b; /* Darkest Green */
+            --text-secondary: #14532d; /* Dark Green */
+            
+            --correct-bg: #dcfce7; /* Soft Green for UI clarity */
+            --correct-text: #15803d;
+            --wrong-bg: #fee2e2; /* Soft red for wrong action */
+            --wrong-text: #b91c1c;
+            
+            /* Shadows use green tint instead of black */
+            --shadow: 0 10px 30px rgba(22, 163, 74, 0.15);
+            --option-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 1000px;
+            height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* HEADER */
+        header {
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 2px solid rgba(22, 163, 74, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .home-icon-btn {
+            background: rgba(22, 163, 74, 0.1);
+            border: 1px solid var(--glass-border);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .home-icon-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .header-titles h1 {
+            font-size: 1.8rem;
+            color: var(--dark-primary);
+            font-weight: 800;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .header-titles p {
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-badge {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+            display: none;
+        }
+
+        /* MAIN CONTENT AREA */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            position: relative;
+            scroll-behavior: smooth;
+            padding: 10px 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(22, 163, 74, 0.05); }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--primary); 
+            border-radius: 10px; 
+        }
+        ::-webkit-scrollbar-thumb:hover { background-color: var(--dark-primary); }
+
+        /* VIEWS */
+        .section {
+            display: none;
+            padding: 25px 40px;
+            opacity: 0;
+            animation: fadeIn 0.4s forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* MENU GRIDS */
+        .menu-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--dark-primary);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .menu-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 35px 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(22, 163, 74, 0.15);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.05);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(22, 163, 74, 0.15);
+            border-color: var(--primary);
+            background: #f0fdf4;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--dark-primary);
+        }
+
+        .card p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* BUTTONS */
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: #ffffff;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark-primary);
+            border: 2px solid var(--primary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(22, 163, 74, 0.05);
+            border-color: var(--dark-primary);
+            transform: translateX(-4px);
+        }
+
+        /* QUIZ ONE-BY-ONE UI */
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: #dcfce7;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid rgba(22, 163, 74, 0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-box {
+            font-size: 1.35rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: var(--text-main);
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.05);
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            background: var(--option-bg);
+            border: 2px solid rgba(22, 163, 74, 0.15);
+            padding: 20px 25px;
+            border-radius: 16px;
+            font-size: 1.15rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .option:hover:not(.disabled) {
+            border-color: var(--accent);
+            background: #f0fdf4;
+            transform: translateX(4px);
+        }
+
+        .option.selected:not(.disabled) {
+            border-color: var(--primary);
+            background: #dcfce7;
+        }
+
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-text);
+            color: var(--text-main);
+        }
+
+        .option.wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-text);
+            color: var(--text-main);
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .option input {
+            margin-right: 18px;
+            transform: scale(1.4);
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 75px;
+            border-top: 1px solid rgba(22, 163, 74, 0.1);
+        }
+
+        .feedback {
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: none;
+            font-size: 1.1rem;
+            flex: 1;
+            margin-right: 20px;
+            line-height: 1.5;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .feedback.correct {
+            display: block;
+            background-color: var(--correct-bg);
+            border: 2px solid var(--correct-text);
+        }
+
+        .feedback.incorrect {
+            display: block;
+            background-color: var(--wrong-bg);
+            border: 2px solid var(--wrong-text);
+        }
+
+        .explanation {
+            display: block;
+            margin-top: 10px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: rgba(255,255,255,0.8);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            font-size: 1rem;
+            box-shadow: inset 0 2px 4px rgba(22, 163, 74, 0.05);
+        }
+
+        /* RESULTS UI */
+        .results-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 10px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(22, 163, 74, 0.2);
+        }
+
+        .score-val {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            font-weight: 800;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                height: 100vh;
+                border-radius: 0;
+                border: none;
+            }
+            header {
+                padding: 15px 20px;
+            }
+            .section { padding: 25px 20px; }
+            .header-titles h1 { font-size: 1.5rem; }
+            .header-titles p { font-size: 0.85rem; }
+            .question-box { font-size: 1.15rem; padding: 20px; }
+            .option { font-size: 1.05rem; padding: 15px 20px; }
+            .footer { flex-direction: column; align-items: stretch; gap: 15px; border-top: none; padding-top: 10px; }
+            .feedback { margin-right: 0; }
+            .btn { width: 100%; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <button id="home-icon-btn" class="home-icon-btn" onclick="goBackToMenu()" title="Back to Main Menu">⌂</button>
+                <div class="header-titles">
+                    <h1>Analytical Chemistry</h1>
+                    <p>Module 8 Reviewer</p>
+                </div>
+            </div>
+            <div id="live-score" class="stats-badge">Score: 0 / 0</div>
+        </header>
+
+        <main id="main-content">
+            <!-- MAIN MENU -->
+            <section id="main-menu" class="section active">
+                <div class="menu-header">
+                    <h2 class="menu-title">Select a Reviewer Part</h2>
+                    <p class="menu-subtitle">Module 8: Redox Titrations & Electrochemistry</p>
+                </div>
+                <div class="grid">
+                    <div class="card" onclick="startMcqQuiz('concept')">
+                        <div class="card-icon">📚</div>
+                        <h3>Concept Reviewer</h3>
+                        <p>80 Items - Test your understanding of oxidation numbers, galvanic cells, Nernst equation, and redox titrations.</p>
+                    </div>
+                    <div class="card" onclick="startMcqQuiz('sample')">
+                        <div class="card-icon">🧮</div>
+                        <h3>Sample Problems</h3>
+                        <p>17 Items - Solve redox and electrochemistry problems. Step-by-step explanations appear after answering.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MCQ QUIZ (Handles both Concept & Sample Problem data) -->
+            <section id="mcq-quiz" class="section">
+                <button class="btn-outline" onclick="goBackToMenu()">← Back to Menu</button>
+                <div class="progress-container">
+                    <div id="mcq-progress-fill" class="progress-bar"></div>
+                </div>
+                <div id="mcq-question-text" class="question-box">Loading...</div>
+                <div id="mcq-options" class="options-grid"></div>
+                <div class="footer">
+                    <div id="mcq-feedback" class="feedback"></div>
+                    <button id="mcq-action-btn" class="btn" style="align-self: flex-end;">Next Question ➜</button>
+                </div>
+            </section>
+
+            <!-- RESULTS -->
+            <section id="results-view" class="section">
+                <div class="results-container">
+                    <h2 style="margin-bottom: 20px; font-size: 2.5rem; border: none; color: var(--dark-primary);">Quiz Complete!</h2>
+                    <div class="score-circle">
+                        <span id="final-score" class="score-val">0</span>
+                        <span class="score-label">POINTS</span>
+                    </div>
+                    <p id="result-msg" style="margin-bottom: 30px; font-size: 1.3rem; color: var(--text-secondary); font-weight: 700;">Well done!</p>
+                    <button class="btn" style="display:inline-block;" onclick="goBackToMenu()">Back to Main Menu</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- DATA DICTIONARIES ---
+
+        const mcqData = {
+            "concept": [
+                { q: "What is the hypothetical charge an atom would have if all bonds of different elements were treated as ionic?", o: ["Atomic number", "Oxidation number", "Formal charge", "Electron affinity"], a: 1 },
+                { q: "What is the oxidation number of an atom in a neutral substance that contains atoms of only one element (e.g., \\(O_2\\), \\(P_4\\))?", o: ["+1", "-1", "0", "+2"], a: 2 },
+                { q: "The oxidation number of a simple ion, such as \\(Na^+\\), is equal to:", o: ["0", "The charge on the ion", "The number of valence electrons", "Its atomic mass"], a: 1 },
+                { q: "What is the oxidation number of hydrogen when it is combined with a nonmetal (e.g., in \\(CH_4\\), \\(H_2O\\))?", o: ["-1", "0", "+1", "+2"], a: 2 },
+                { q: "What is the oxidation number of hydrogen when it is combined with a metal (e.g., in LiH, NaH)?", o: ["-1", "0", "+1", "+2"], a: 0 },
+                { q: "Metals in Group IA form compounds in which the metal atom has an oxidation number of:", o: ["0", "-1", "+1", "+2"], a: 2 },
+                { q: "Elements in Group IIA form compounds in which the metal atom has an oxidation number of:", o: ["+1", "+2", "+3", "-2"], a: 1 },
+                { q: "Oxygen usually has an oxidation number of:", o: ["+1", "+2", "-1", "-2"], a: 3 },
+                { q: "An exception to the standard oxidation number of oxygen occurs in peroxides like \\(H_2O_2\\), where its oxidation number is:", o: ["-2", "-1", "+1", "0"], a: 1 },
+                { q: "The sum of the oxidation numbers in a neutral compound is:", o: ["1", "Equal to the number of atoms", "0", "-1"], a: 2 },
+                { q: "The sum of the oxidation numbers in a polyatomic ion is equal to:", o: ["0", "The total number of atoms", "The charge on the ion", "+1"], a: 2 },
+                { q: "Elements toward the bottom left corner of the periodic table are more likely to have positive oxidation numbers than those toward the:", o: ["Bottom right corner", "Upper left corner", "Upper right corner", "Center transition metals"], a: 2 },
+                { q: "In the process of oxidation, a substance:", o: ["Gains protons", "Loses protons", "Gains electrons", "Loses electrons"], a: 3 },
+                { q: "In the process of reduction, a substance:", o: ["Gains protons", "Loses protons", "Gains electrons", "Loses electrons"], a: 2 },
+                { q: "Oxidation results in an ________ in oxidation number.", o: ["increase", "decrease", "equilibrium", "elimination"], a: 0 },
+                { q: "Reduction results in a ________ in oxidation number.", o: ["increase", "decrease", "equilibrium", "elimination"], a: 1 },
+                { q: "The oxidizing agent takes electrons from the substance being:", o: ["reduced", "oxidized", "neutralized", "precipitated"], a: 1 },
+                { q: "The oxidizing agent is itself:", o: ["oxidized", "reduced", "unchanged", "destroyed"], a: 1 },
+                { q: "The reducing agent gives electrons to the substance being:", o: ["reduced", "oxidized", "neutralized", "precipitated"], a: 0 },
+                { q: "The reducing agent is itself:", o: ["oxidized", "reduced", "unchanged", "destroyed"], a: 0 },
+                { q: "The half-reaction method divides a redox reaction into its:", o: ["positive and negative ions", "acidic and basic components", "oxidation and reduction half-reactions", "spontaneous and nonspontaneous steps"], a: 2 },
+                { q: "When balancing the atoms in a half-reaction in acidic solution, what is added to balance oxygen (O) atoms?", o: ["\\(H^+\\)", "\\(OH^-\\)", "\\(H_2O\\)", "\\(e^-\\)"], a: 2 },
+                { q: "When balancing the atoms in a half-reaction in acidic solution, what is added to balance hydrogen (H) atoms?", o: ["\\(H^+\\)", "\\(OH^-\\)", "\\(H_2O\\)", "\\(e^-\\)"], a: 0 },
+                { q: "In the half-reaction method, charge is balanced by adding:", o: ["Protons", "Neutrons", "Hydroxide ions", "Electrons (\\(e^-\\))"], a: 3 },
+                { q: "In a reduction half-reaction, electrons are added to the:", o: ["Right side", "Left side", "Both sides", "Neither side"], a: 1 },
+                { q: "In an oxidation half-reaction, electrons are added to the:", o: ["Right side", "Left side", "Both sides", "Neither side"], a: 0 },
+                { q: "Before adding the balanced half-reactions together, you must multiply by an integer so that:", o: ["The number of protons is equal", "The number of water molecules cancels out", "The number of electrons gained equals the number lost", "The overall charge becomes positive"], a: 2 },
+                { q: "When balancing a redox reaction in a basic solution, you first balance as if in acidic solution, and then add ________ to both sides to neutralize the \\(H^+\\) ions.", o: ["\\(H_2O\\)", "\\(e^-\\)", "\\(OH^-\\)", "\\(O_2\\)"], a: 2 },
+                { q: "In a basic solution, for every \\(OH^-\\) ion and \\(H^+\\) ion that appear on the same side of the equation, they combine to form:", o: ["\\(H_3O^+\\)", "\\(H_2O\\)", "\\(H_2O_2\\)", "\\(H_2\\)"], a: 1 },
+                { q: "A voltaic cell uses a spontaneous redox reaction to generate:", o: ["Thermal energy", "Electrical energy", "Mechanical energy", "Nuclear energy"], a: 1 },
+                { q: "In a voltaic cell, the system does work on the:", o: ["Anode", "Cathode", "Salt bridge", "Surroundings"], a: 3 },
+                { q: "An electrolytic cell uses electrical energy to drive a:", o: ["Spontaneous reaction", "Nonspontaneous reaction", "Neutralization reaction", "Precipitation reaction"], a: 1 },
+                { q: "For a spontaneous reaction in a voltaic cell, the Gibbs free energy change (\\(\\Delta G\\)) is:", o: ["< 0", "> 0", "= 0", "= 1"], a: 0 },
+                { q: "For a nonspontaneous reaction in an electrolytic cell, the Gibbs free energy change (\\(\\Delta G\\)) is:", o: ["< 0", "> 0", "= 0", "= -1"], a: 1 },
+                { q: "The electrode at which oxidation occurs is called the:", o: ["Cathode", "Anode", "Salt bridge", "Voltmeter"], a: 1 },
+                { q: "The electrode at which reduction occurs is called the:", o: ["Cathode", "Anode", "Salt bridge", "Voltmeter"], a: 0 },
+                { q: "If a strip of zinc metal is placed directly into a solution of \\(Cu^{2+}\\) ions in the same container, electrical energy is not generated because:", o: ["Zinc is not oxidized", "The reaction is nonspontaneous", "The reactions are not physically separated", "Copper is a poor conductor"], a: 2 },
+                { q: "In a constructed voltaic cell, each half-reaction takes place in its own:", o: ["Salt bridge", "External circuit", "Half-cell", "Voltmeter"], a: 2 },
+                { q: "What component completes the electrical circuit and allows ions to flow between the two half-cells?", o: ["The anode", "The cathode", "The external wire", "The salt bridge"], a: 3 },
+                { q: "In a zinc-copper voltaic cell, over time the mass of the solid zinc anode will:", o: ["Increase", "Decrease", "Remain the same", "Fluctuate"], a: 1 },
+                { q: "In a zinc-copper voltaic cell, over time the mass of the solid copper cathode will:", o: ["Increase", "Decrease", "Remain the same", "Fluctuate"], a: 0 },
+                { q: "In a voltaic cell, the anode is designated as the:", o: ["Positive electrode", "Negative electrode", "Neutral electrode", "Inert electrode"], a: 1 },
+                { q: "In a voltaic cell, the cathode is designated as the:", o: ["Positive electrode", "Negative electrode", "Neutral electrode", "Inert electrode"], a: 0 },
+                { q: "Electrons flow through the external wire from the:", o: ["Cathode to anode", "Anode to cathode", "Salt bridge to cathode", "Salt bridge to anode"], a: 1 },
+                { q: "Cations move through the salt bridge toward the:", o: ["Anode solution", "Cathode solution", "External wire", "Voltmeter"], a: 1 },
+                { q: "Anions move through the salt bridge toward the:", o: ["Anode solution", "Cathode solution", "External wire", "Voltmeter"], a: 0 },
+                { q: "A common salt bridge contains nonreacting cations and anions, such as \\(K^+\\) and:", o: ["\\(OH^-\\)", "\\(NO_3^-\\)", "\\(PO_4^{3-}\\)", "\\(S^{2-}\\)"], a: 1 },
+                { q: "An active electrode is one that:", o: ["Does not react at all", "Only provides a surface for the reaction", "Is an active component (reactant or product) in the overall reaction", "Resists electron flow"], a: 2 },
+                { q: "An inactive electrode provides a surface for the reaction and completes the circuit but does not:", o: ["Conduct electricity", "Participate actively in the overall reaction", "Transfer electrons", "Contact the solution"], a: 1 },
+                { q: "Which of the following is commonly used as an inactive electrode?", o: ["Copper", "Zinc", "Magnesium", "Graphite (or Platinum)"], a: 3 },
+                { q: "In schematic cell notation, the components of the anode are written on the:", o: ["Left", "Right", "Middle", "Top"], a: 0 },
+                { q: "In schematic cell notation, the components of the cathode are written on the:", o: ["Left", "Right", "Middle", "Bottom"], a: 1 },
+                { q: "In cell notation, a single vertical line (|) shows a:", o: ["Physical separation of half-cells", "Phase boundary", "Salt bridge", "Electron pathway"], a: 1 },
+                { q: "In cell notation, a double vertical line (||) represents the:", o: ["Phase boundary", "Concentration gradient", "Salt bridge (physical separation)", "External wire"], a: 2 },
+                { q: "In cell notation, a comma is used to separate components that are:", o: ["In different phases", "In the same phase", "In different half-cells", "Not part of the reaction"], a: 1 },
+                { q: "When the switch is closed, electrons flow from a metal with a higher electrical potential to one with a lower potential to:", o: ["Equalize the difference in electrical potential", "Create a voltage spike", "Stop the reaction", "Reverse the reaction"], a: 0 },
+                { q: "The cell potential (E_cell) of a voltaic cell is also known as the voltage of the cell or the:", o: ["Electromotive force (emf)", "Electron affinity", "Ionization energy", "Electrostatic force"], a: 0 },
+                { q: "The standard cell potential (E°_cell) is measured with all components in their standard states and with:", o: ["Maximum current flowing", "No current flowing", "High temperature", "High pressure"], a: 1 },
+                { q: "By convention, all standard electrode potentials refer to the half-reaction written as a:", o: ["Oxidation", "Reduction", "Neutralization", "Precipitation"], a: 1 },
+                { q: "The standard hydrogen electrode (SHE) is used as a reference and its standard electrode potential is defined as:", o: ["1.00 V", "-1.00 V", "0.00 V", "0.50 V"], a: 2 },
+                { q: "The standard hydrogen electrode consists of a Pt electrode with \\(H_2\\) gas bubbling through it at a pressure of:", o: ["0.1 atm", "1 atm", "10 atm", "100 atm"], a: 1 },
+                { q: "In a list of standard electrode potentials, a more positive E° value indicates that the reactant acts more readily as a:", o: ["Reducing agent", "Oxidizing agent", "Catalyst", "Inert species"], a: 1 },
+                { q: "In a list of standard electrode potentials, a more negative E° value indicates that the product acts more readily as a:", o: ["Reducing agent", "Oxidizing agent", "Catalyst", "Inert species"], a: 0 },
+                { q: "A spontaneous redox reaction occurs between an oxidizing agent and any reducing agent that has a:", o: ["More positive E° value", "Less positive (or more negative) E° value", "Larger atomic mass", "Smaller atomic radius"], a: 1 },
+                { q: "The Nernst equation allows for the calculation of the cell potential (E_cell) when the components are:", o: ["At absolute zero", "At equilibrium", "Not in their standard states (concentrations other than 1 M)", "Completely solid"], a: 2 },
+                { q: "In the simplified Nernst equation at 298.15 K, the multiplier for the log Q term is:", o: ["0.0592 V", "8.314 V", "0.0257 V", "1.510 V"], a: 0 },
+                { q: "According to the Nernst equation, if the reaction quotient Q < 1, then E_cell will be:", o: ["Less than E°_cell", "Greater than E°_cell", "Equal to E°", "Zero"], a: 1 },
+                { q: "According to the Nernst equation, if the reaction quotient Q = 1, then E_cell will be:", o: ["Less than E°_cell", "Greater than E°_cell", "Equal to E°_cell", "Zero"], a: 2 },
+                { q: "Normality is a concentration term defined as the number of mole equivalents per:", o: ["Kilogram of solvent", "Liter of solvent", "Liter of solution", "Mole of solute"], a: 2 },
+                { q: "The formula for Normality is Molarity multiplied by:", o: ["The number of equivalents (n)", "The volume of solution", "The mass of solute", "The temperature"], a: 0 },
+                { q: "For an acid solution, the number of equivalents (n) represents the number of:", o: ["\\(OH^-\\) ions provided by a formula unit", "\\(H^+\\) ions provided by a formula unit", "Electrons transferred", "Water molecules formed"], a: 1 },
+                { q: "For a basic solution, the number of equivalents (n) represents the number of:", o: ["\\(OH^-\\) ions provided by a formula unit", "\\(H^+\\) ions provided by a formula unit", "Electrons transferred", "Metal cations"], a: 0 },
+                { q: "For a redox reaction, the number of equivalents (n) represents the number of:", o: ["\\(H^+\\) ions transferred", "Oxygen atoms gained", "Electrons released by the reducing agent or accepted by the oxidizing agent", "Molecules of water produced"], a: 2 },
+                { q: "Redox titrations are based on an oxidation-reduction reaction between an analyte and a:", o: ["Buffer", "Titrant", "Catalyst", "Precipitate"], a: 1 },
+                { q: "Permanganimetry is a redox titration method that uses permanganate, which acts as a:", o: ["Weak reducing agent", "Strong reducing agent", "Weak oxidizing agent", "Strong oxidizing agent"], a: 3 },
+                { q: "In permanganimetry, no external indicator is needed because the titrant serves as an indicator to itself. What is the color of the endpoint?", o: ["Colorless", "Deep purple", "Pale permanent pink", "Dark blue"], a: 2 },
+                { q: "Iodimetry is a direct titration method that quantifies:", o: ["Reducing agents", "Oxidizing agents", "Acidic compounds", "Basic compounds"], a: 0 },
+                { q: "Iodimetry involves the addition of a known amount of what substance to the sample?", o: ["Thiosulfate", "Iodine (oxidizing agent)", "Permanganate", "Oxalic acid"], a: 1 },
+                { q: "Iodometry is an indirect titration method that quantifies:", o: ["Reducing agents", "Oxidizing agents", "Inert gases", "Inactive electrodes"], a: 1 },
+                { q: "In both iodimetry and iodometry, what indicator is commonly used to form a blue complex with iodine?", o: ["Phenolphthalein", "Bromothymol blue", "Methyl orange", "Starch"], a: 3 }
+            ],
+            "sample": [
+                { q: "What is the assigned oxidation number for Chromium (Cr) in \\(K_2Cr_2O_7\\)?", o: ["+2", "+6", "+7", "+12"], a: 1, exp: "\\(K = +1\\), \\(O = -2\\); thus \\(2(+1) + 2(x) + 7(-2) = 0\\), solving for x gives +6." },
+                { q: "What is the assigned oxidation number for Aluminum (Al) in \\(Al_2O_3\\)?", o: ["+1", "+2", "+3", "-2"], a: 2, exp: "\\(O = -2\\); thus \\(2(x) + 3(-2) = 0\\), solving for x gives +3." },
+                { q: "What is the assigned oxidation number for Chlorine (Cl) in \\(Ca(ClO)_2\\)?", o: ["-1", "0", "+1", "+3"], a: 2, exp: "\\(Ca = +2\\), \\(O = -2\\); thus \\(+2 + 2(x) + 2(-2) = 0\\), solving for x gives +1." },
+                { q: "What is the assigned oxidation number for Manganese (Mn) in the permanganate ion \\((MnO_4^-)\\)?", o: ["+2", "+4", "+6", "+7"], a: 3, exp: "\\(O = -2\\), thus \\(x + 4(-2) = -1\\), solving for x gives +7." },
+                { q: "In the balanced redox reaction \\(Cl_{2(aq)} + 2Br^-_{(aq)} \\rightarrow 2Cl^-_{(aq)} + Br_{2(aq)}\\), which species acts as the reducing agent?", o: ["\\(Cl_2\\)", "\\(Br^-\\)", "\\(Cl^-\\)", "\\(Br_2\\)"], a: 1, exp: "\\(Br^-\\) is oxidized from -1 to 0, meaning it loses electrons and acts as the reducing agent." },
+                { q: "In the balanced redox reaction \\(MnO_4^- + SO_3^{2-} \\rightarrow Mn^{2+} + SO_4^{2-}\\), which species undergoes reduction?", o: ["\\(MnO_4^-\\)", "\\(SO_3^{2-}\\)", "\\(Mn^{2+}\\)", "\\(SO_4^{2-}\\)"], a: 0, exp: "Mn in \\(MnO_4^-\\) goes from +7 to +2, meaning it gains electrons and is reduced." },
+                { q: "When balancing the skeleton reaction \\(Cr_2O_7^{2-} + HNO_2 \\rightarrow Cr^{3+} + NO_3^-\\) in acidic conditions, what is the correct coefficient for \\(H_2O\\) in the final balanced equation?", o: ["2", "4", "7", "14"], a: 1, exp: "The balanced equation is: \\(5H^+ + 3HNO_2 + Cr_2O_7^{2-} \\rightarrow 2Cr^{3+} + 3NO_3^- + 4H_2O\\)." },
+                { q: "A voltaic cell consists of one half-cell with a Cr bar in a \\(Cr(NO_3)_3\\) solution, and another with an Ag bar in an \\(AgNO_3\\) solution, connected by a \\(KNO_3\\) salt bridge. If the Cr electrode is measured to be negative relative to the Ag electrode, what is the correct schematic notation for this cell?", o: ["\\(Ag(s)|Ag^+(aq)||Cr^{3+}(aq)|Cr(s)\\)", "\\(Cr(s)|Cr^{3+}(aq)||Ag^+(aq)|Ag(s)\\)", "\\(Cr^{3+}(aq)|Cr(s)||Ag(s)|Ag^+(aq)\\)", "\\(Ag^+(aq)|Ag(s)||Cr(s)|Cr^{3+}(aq)\\)"], a: 1, exp: "The negative electrode is the anode where oxidation occurs, which is always written on the left in cell notation." },
+                { q: "A voltaic cell houses the reaction \\(Br_{2(aq)} + Zn_{(s)} \\rightarrow Zn^{2+}_{(aq)} + 2Br^-_{(aq)}\\) with a standard cell potential \\((E^\\circ_{cell})\\) of 1.83 V. Given that \\(E^\\circ_{zinc} = -0.76 V\\), what is the \\(E^\\circ\\) for bromine?", o: ["+1.07 V", "+2.59 V", "-1.07 V", "-2.59 V"], a: 0, exp: "Using \\(E^\\circ_{cell} = E^\\circ_{cathode} - E^\\circ_{anode}\\); \\(1.83 V = E^\\circ_{bromine} - (-0.76V)\\), solving for \\(E^\\circ_{bromine}\\) gives +1.07 V." },
+                { q: "Consider a voltaic cell based on the reduction half-reactions for Silver \\((Ag^+ + e^- \\rightarrow Ag, E^\\circ = +0.800V)\\) and Cadmium \\((Cd^{2+} + 2e^- \\rightarrow Cd, E^\\circ = -0.400V)\\). What is the voltage of this cell under standard conditions?", o: ["0.400 V", "1.200 V", "-0.400 V", "1.600 V"], a: 1, exp: "Silver has the higher potential, so it is the cathode. \\(E^\\circ_{cell} = 0.800V - (-0.400V) = 1.200V\\)." },
+                { q: "Given the half-cell potentials for Cu (+0.337 V) and Pb (-0.126 V), identify whether the reaction \\(Cu_{(s)} + Pb^{2+}_{(aq)} \\rightarrow Cu^{2+}_{(aq)} + Pb_{(s)}\\) is spontaneous or non-spontaneous, and determine its \\(E^\\circ_{cell}\\).", o: ["Spontaneous, \\(E^\\circ_{cell} = +0.463V\\)", "Spontaneous, \\(E^\\circ_{cell} = +0.211V\\)", "Non-spontaneous, \\(E^\\circ_{cell} = -0.463V\\)", "Non-spontaneous, \\(E^\\circ_{cell} = -0.211V\\)"], a: 2, exp: "In this reaction, Pb is reduced and Cu is oxidized. \\(E^\\circ_{cell} = -0.126V - 0.337V = -0.463V\\). Since it is negative, it is non-spontaneous." },
+                { q: "Find the cell potential of a galvanic cell based on the reduction half-reactions \\(Cd^{2+} + 2e^- \\rightarrow Cd\\) \\((E^\\circ = -0.403V)\\) and \\(Pb^{2+} + 2e^- \\rightarrow Pb\\) \\((E^\\circ = -0.126V)\\) at \\(25^\\circ C\\) where \\([Cd^{2+}] = 0.020M\\) and \\([Pb^{2+}] = 0.200M\\).", o: ["0.277 V", "0.307 V", "0.247 V", "0.336 V"], a: 1, exp: "Standard \\(E^\\circ_{cell} = -0.126V - (-0.403V) = +0.277V\\). Using Nernst Equation: \\(E_{cell} = 0.277 - (0.0592/2) \\times \\log(0.020/0.200) = 0.277 - 0.0296 \\times (-1) = 0.3066V\\), rounding to 0.307 V." },
+                { q: "What is the normality of a 0.0521 M \\(H_3PO_4\\) solution?", o: ["0.0174 N", "0.0521 N", "0.1042 N", "0.1563 N"], a: 3, exp: "Normality = Molarity \\(\\times\\) equivalents. For \\(H_3PO_4\\), n=3. So \\(0.0521 M \\times 3 = 0.1563 N\\)." },
+                { q: "What is the normality of 0.321 g of sodium carbonate \\((Na_2CO_3, MW \\approx 106 g/mol)\\) dissolved in 250.0 mL of solution?", o: ["0.0121 N", "0.0242 N", "0.0484 N", "0.0060 N"], a: 1, exp: "Equivalents = mass / equivalent weight. Eq Wt of \\(Na_2CO_3\\) is \\(106/2 = 53 g/eq\\). Equivalents = \\(0.321 / 53 = 0.006056\\) eq. Normality = \\(0.006056\\) eq / 0.250 L = 0.0242 N." },
+                { q: "Titration of 0.2121 g pure \\(Na_2C_2O_4\\) \\((MW = 134 g/mol)\\) required 43.31 mL of \\(KMnO_4\\). What is the molarity of the \\(KMnO_4\\) solution? (Recall the ratio is 2 moles \\(MnO_4^-\\) for every 5 moles \\(C_2O_4^{2-}\\)).", o: ["0.0146 M", "0.0365 M", "0.0731 M", "0.1462 M"], a: 0, exp: "Moles of \\(Na_2C_2O_4 = 0.2121 / 134 = 0.00158\\) mol. Moles of \\(KMnO_4\\) needed = \\(0.00158 \\times (2/5) = 0.000633\\) mol. Molarity = 0.000633 mol / 0.04331 L = 0.0146 M." },
+                { q: "Using the information from the previous question, what is the normal concentration (Normality) of the \\(KMnO_4\\) solution?", o: ["0.0146 N", "0.0365 N", "0.0731 N", "0.1462 N"], a: 2, exp: "\\(KMnO_4\\) has a 5-electron change in acidic medium (n=5). Normality = \\(0.0146 M \\times 5 = 0.0731 N\\)." },
+                { q: "A 0.200 g sample containing copper is analyzed by iodometry. Copper (II) is reduced to copper (I) by iodide. What is the percent copper in the sample if 20.0 mL of 0.100 M \\(Na_2S_2O_3\\) is required for the titration of the liberated \\(I_2\\)? (MW of Cu = 63.55 g/mol).", o: ["31.8%", "63.5%", "15.9%", "47.6%"], a: 1, exp: "Moles of \\(S_2O_3^{2-}\\) = 0.020 L \\(\\times\\) 0.100 M = 0.002 mol. In this specific iodometric sequence, moles of \\(Cu^{2+}\\) = moles of \\(S_2O_3^{2-}\\) = 0.002 mol. Mass of Cu = \\(0.002 mol \\times 63.55 g/mol = 0.1271\\) g. Percent Cu = \\((0.1271 g / 0.200 g) \\times 100 = 63.55\\%\\)." }
+            ]
+        };
+
+        // State Variables
+        let currentMode = null; 
+        let currentDataSet = null; 
+        let questionIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        function triggerMathJax() {
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise().catch((err) => console.log(err));
+            }
+        }
+
+        // Initialize App
+        function init() {
+            triggerMathJax();
+        }
+        init();
+
+        // Main Navigation
+        function goBackToMenu() {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('main-menu').classList.add('active');
+            
+            document.getElementById('home-icon-btn').style.display = 'none';
+            document.getElementById('live-score').style.display = 'none';
+            document.querySelector('main').scrollTop = 0;
+            currentMode = null;
+        }
+
+        // --- MCQ QUIZ LOGIC ---
+        function startMcqQuiz(type) {
+            currentMode = 'mcq';
+            currentDataSet = mcqData[type];
+            questionIndex = 0;
+            score = 0;
+            
+            document.getElementById('home-icon-btn').style.display = 'flex'; 
+            document.getElementById('live-score').style.display = 'block';
+            updateScoreBadge();
+            
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('mcq-quiz').classList.add('active');
+            
+            loadMcqQuestion();
+        }
+
+        function loadMcqQuestion() {
+            hasAnswered = false;
+            const qData = currentDataSet[questionIndex];
+            
+            document.getElementById('mcq-feedback').style.display = 'none';
+            document.getElementById('mcq-action-btn').style.display = 'none';
+            
+            const percent = (questionIndex / currentDataSet.length) * 100;
+            document.getElementById('mcq-progress-fill').style.width = `${percent}%`;
+
+            document.getElementById('mcq-question-text').innerHTML = `${questionIndex + 1} / ${currentDataSet.length}. ${qData.q}`;
+
+            const container = document.getElementById('mcq-options');
+            container.innerHTML = '';
+
+            qData.o.forEach((optText, i) => {
+                const label = document.createElement('label');
+                label.className = 'option';
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `mcq-radio`;
+                radio.value = i;
+                
+                radio.onchange = () => {
+                    if(!hasAnswered) {
+                        checkMcqAnswer(i, label, qData.a);
+                    }
+                };
+                
+                label.appendChild(radio);
+                const textSpan = document.createElement('span');
+                textSpan.innerHTML = `${String.fromCharCode(65 + i)}. ${optText}`;
+                label.appendChild(textSpan);
+                container.appendChild(label);
+            });
+            
+            const actionBtn = document.getElementById('mcq-action-btn');
+            actionBtn.innerText = 'Next Question ➜';
+            actionBtn.onclick = () => {
+                if (questionIndex < currentDataSet.length - 1) {
+                    questionIndex++;
+                    loadMcqQuestion();
+                } else {
+                    showResults();
+                }
+            };
+            triggerMathJax();
+        }
+
+        function checkMcqAnswer(selectedIndex, lbl, correctIndex) {
+            hasAnswered = true;
+            const container = document.getElementById('mcq-options');
+            const options = container.querySelectorAll('.option');
+            const qData = currentDataSet[questionIndex];
+            
+            options.forEach(o => {
+                o.classList.add('disabled');
+                o.classList.remove('selected');
+            });
+            
+            const inputs = container.querySelectorAll('input');
+            inputs.forEach(inp => inp.disabled = true);
+
+            const feedbackDiv = document.getElementById('mcq-feedback');
+            
+            let feedbackText = "";
+
+            if(selectedIndex === correctIndex) {
+                feedbackText = "<strong>Correct!</strong>";
+                feedbackDiv.className = 'feedback correct';
+                options[selectedIndex].style.borderColor = "var(--correct-text)";
+                options[selectedIndex].style.background = "var(--correct-bg)";
+                score++;
+                updateScoreBadge();
+            } else {
+                feedbackText = `<strong>Incorrect.</strong> The correct answer is ${String.fromCharCode(65 + correctIndex)}.`;
+                feedbackDiv.className = 'feedback incorrect';
+                options[selectedIndex].style.borderColor = "var(--wrong-text)";
+                options[selectedIndex].style.background = "var(--wrong-bg)";
+                options[correctIndex].style.borderColor = "var(--correct-text)";
+                options[correctIndex].style.background = "var(--correct-bg)";
+            }
+            
+            // Show explanation if it exists in the question data
+            if (qData.exp) {
+                feedbackText += `<div class="explanation"><strong>Explanation:</strong> ${qData.exp}</div>`;
+            }
+
+            feedbackDiv.innerHTML = feedbackText;
+            feedbackDiv.style.display = 'block';
+            
+            document.getElementById('mcq-action-btn').style.display = 'block';
+            triggerMathJax();
+        }
+
+        // --- SHARED UTILS ---
+        function updateScoreBadge() {
+            document.getElementById('live-score').innerText = `Score: ${score} / ${currentDataSet.length}`;
+        }
+
+        function showResults() {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            const resultsView = document.getElementById('results-view');
+            resultsView.classList.add('active');
+            
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('mcq-progress-fill').style.width = '100%';
+            
+            const total = currentDataSet.length;
+            const percent = (score / total) * 100;
+            
+            let msg = "Keep studying!";
+            if(percent >= 90) msg = "Analytical Master!";
+            else if(percent >= 75) msg = "Great understanding!";
+            else if(percent >= 50) msg = "Good effort!";
+            
+            document.getElementById('result-msg').innerText = `${msg} (${score}/${total})`;
+        }
+
+        // Global Enter key for Laptop navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                if (currentMode === 'mcq') {
+                    if (hasAnswered) {
+                        const actionBtn = document.getElementById('mcq-action-btn');
+                        if (actionBtn.style.display !== 'none') actionBtn.click();
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
